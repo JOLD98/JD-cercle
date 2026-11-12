@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="JD-cercle">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171432" />
+      <stop offset="100%" stop-color="#0A0A14" />
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF4D8D" />
+      <stop offset="55%" stop-color="#FFC44D" />
+      <stop offset="100%" stop-color="#8B5CFF" />
+    </linearGradient>
+    <linearGradient id="wine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF6B9D" />
+      <stop offset="100%" stop-color="#B31E4B" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#bg)" />
+
+  <!-- Le cercle des joueurs -->
+  <circle cx="256" cy="256" r="184" fill="none" stroke="url(#ring)" stroke-width="18" opacity="0.95" />
+  <circle cx="256" cy="72" r="26" fill="#FFC44D" />
+  <circle cx="413" cy="346" r="26" fill="#FF4D8D" />
+  <circle cx="99" cy="346" r="26" fill="#8B5CFF" />
+
+  <!-- Verre de vin -->
+  <path
+    d="M186 168h140c0 62-27 104-61 116v56h44a12 12 0 0 1 0 24H203a12 12 0 0 1 0-24h44v-56c-34-12-61-54-61-116z"
+    fill="none"
+    stroke="#F4F1FF"
+    stroke-width="17"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+  <path d="M196 186h120c-4 40-25 68-53 76h-14c-28-8-49-36-53-76z" fill="url(#wine)" />
+</svg>

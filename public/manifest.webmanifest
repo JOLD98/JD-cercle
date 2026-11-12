@@ -1,0 +1,21 @@
+{
+  "name": "JD-cercle",
+  "short_name": "JD-cercle",
+  "description": "Le party game des votes secrets, des tirages au sort et des révélations. De 2 à 12 joueurs. 🍷",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0A14",
+  "theme_color": "#0A0A14",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
