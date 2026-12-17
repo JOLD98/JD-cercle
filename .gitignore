@@ -8,6 +8,10 @@ dist/
 *.log
 npm-debug.log*
 
+# APK compilés
+*.apk
+*.aab
+
 # Environnement local
 .env
 .env.*

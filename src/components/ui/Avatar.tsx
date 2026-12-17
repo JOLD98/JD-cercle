@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { avatarById } from '../../data/avatars'
 
 interface AvatarProps {
@@ -18,12 +19,12 @@ export function Avatar({ avatarId, size = 56, ring = false, className = '' }: Av
   return (
     <span
       className={`avatar ${ring ? 'avatar-ring' : ''} ${className}`}
-      style={{
-        width: size,
-        height: size,
-        fontSize: Math.round(size * 0.5),
-        backgroundImage: `linear-gradient(135deg, ${def.from}, ${def.to})`,
-      }}
+      style={
+        {
+          '--avatar-size': `${size}px`,
+          backgroundImage: `linear-gradient(135deg, ${def.from}, ${def.to})`,
+        } as CSSProperties
+      }
       aria-hidden="true"
     >
       {def.emoji}

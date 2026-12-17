@@ -101,12 +101,53 @@ src/
 
 ## ✨ Détails d'ergonomie
 
-- **Mobile-first** : colonne de 480 px centrée sur desktop, zones sûres
-  (`env(safe-area-inset-*)`), cibles tactiles ≥ 48 px.
-- **Zoom iOS évité** (inputs à 16 px), retours haptiques sur les actions clés.
+- **Responsive de bout en bout** : colonne de 480 px sur téléphone, qui s'élargit
+  automatiquement — 560 px dès 600 px de large, **700 px sur tablette** (page
+  d'accueil et admin passent en **2 colonnes**), 960 px en paysage/desktop.
+  Les blocs (grille de tirage, cartes, boutons) sont bornés et centrés pour ne
+  jamais devenir interminables.
+- **Paysage optimisé** : sous 560 px de haut tout se compacte (avatars
+  réduits, panneau du vainqueur en bandeau horizontal, choix côte à côte) —
+  les écrans de jeu tiennent **sans défiler** sur un téléphone en paysage.
+- **Zones sûres** (`env(safe-area-inset-*)`), cibles tactiles ≥ 48 px,
+  zoom iOS évité (inputs à 16 px), retours haptiques sur les actions clés.
 - **`prefers-reduced-motion`** respecté (animations CSS et confetti désactivés).
 - **Accessibilité** : rôles ARIA, `aria-live` sur le tirage, focus visible,
   navigation clavier, confirmation avant de quitter une partie.
 - Le bouton **« ? »** ne dépend d'aucun état de jeu et n'existe **que** sur
   l'écran d'inscription ; son emplacement est décalé pour ne jamais recouvrir
   le bouton « Lancer la partie ».
+
+---
+
+## 📱 Application Android (APK)
+
+L'app est empaquetée avec **Capacitor 9** : même code web, coquille native
+Android (rotation libre, icône et splash générés).
+
+```bash
+npm run apk          # build web + sync + APK release signé
+```
+
+ou étape par étape :
+
+```bash
+npm run android:sync # build dist/ + copie dans android/
+npm run android:apk  # gradle assembleRelease
+```
+
+**Sortie :** `android/app/build/outputs/apk/release/app-release.apk`
+→ à transférer sur le téléphone et à installer (« Sources inconnues » à
+autoriser une fois).
+
+| Élément | Valeur |
+|---|---|
+| Package | `com.jdcercle.app` |
+| Min SDK | 26 (Android 8.0+) |
+| Signature | `android/jd-cercle.keystore` (alias `jd-cercle`) |
+| Mot de passe keystore | `JD-Cercle-2026` — **à conserver** : toute mise à jour doit être signée avec la même clé |
+
+> Les secrets de signature (`keystore.properties`, `*.keystore`) sont ignorés
+> par Git. Pour régénérer les icônes après changement du logo :
+> `npx sharp-cli -i public/icon.svg -o assets/icon.png resize 1024 1024` puis
+> `npx @capacitor/assets generate --android --iconBackgroundColor "#0A0A14"`.
